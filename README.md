@@ -40,6 +40,21 @@ blender -b --factory-startup --python-exit-code 1 ./character.blend -P ./skills/
 
 脚本使用 Blender 内置 Python，在 Blender 5.3 的静态网格工程上做过正反例测试。已分级模型的 1,472 个网格及控制器记录通过，缺少根、头和发控制器的旧工程返回失败。该检查覆盖控制器、对象变换与手指分组。几何间距、轮廓评分、实体连接、打印壁厚仍需结合具体项目测量。
 
+## 打印分件与验证
+
+[完整操作手册](skills/three-view-character/references/print.md) 提供六个可以单独复用的步骤。
+
+|任务|脚本|结果|
+|---|---|---|
+|侧背视角标定|[fit_view.py](skills/three-view-character/scripts/fit_view.py)|固定比例，分开报告拟合点和留出点误差|
+|真实 STL 测线|[section_probe.py](skills/three-view-character/scripts/section_probe.py)|实体弦长、空气段以及输入哈希|
+|小样逐层检查|[slice_layers.py](skills/three-view-character/scripts/slice_layers.py)|按层高追踪实际 STL 轮廓，拒绝断环并统计材料截面积|
+|局部拆件|[split_joint.py](skills/three-view-character/scripts/split_joint.py)|按连通区域切分，添加 D 形定位榫和配套孔|
+|装配路径|[check_path.py](skills/three-view-character/scripts/check_path.py)|用 Blender 逐位置检查表面相交|
+|公差试配|[fit_coupon.py](skills/three-view-character/scripts/fit_coupon.py)|生成可独立打印的试配小样|
+
+[离线测试](skills/three-view-character/scripts/smoke.py) 只使用合成几何，可验证 12 mm 弦长、4 mm 空气间隙、240 层双闭环和开口截面的拒绝逻辑，并生成正常插入与横向错位两组路径。辅助脚本需要 NumPy、SciPy、Matplotlib、manifold3d。数字检查通过后仍需实物试装。
+
 ## 使用范围
 
 仓库只包含流程、通用提示片段、示例配置和场景检查脚本。没有绑定在线模型、API、特定角色、训练数据或商业使用授权。生成新角色需要准备参考素材和相应建模工具。原工程保留在本地。

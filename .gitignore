@@ -12,3 +12,8 @@
 .env*
 __pycache__/
 *.pyc
+*.npz
+/fixture/
+/coupons/
+**/scripts/fixture/
+**/scripts/coupons/
