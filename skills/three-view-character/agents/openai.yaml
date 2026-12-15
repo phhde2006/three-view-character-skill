@@ -1,0 +1,3 @@
+interface:
+  display_name: "三视图角色建模与验收"
+  short_description: "从参考图标定、分件重建到 Blender 装配与多视角复测"

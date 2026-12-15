@@ -1,0 +1,14 @@
+*.blend*
+*.stl
+*.fbx
+*.glb
+*.obj
+*.bin
+*.png
+*.jpg
+*.log
+*.local.json
+/scene-qa*.json
+.env*
+__pycache__/
+*.pyc

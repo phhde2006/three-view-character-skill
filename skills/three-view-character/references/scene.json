@@ -1,0 +1,11 @@
+{
+  "root": "Character Root",
+  "head": "Head",
+  "hair": "Hair",
+  "left": "Hand.L",
+  "right": "Hand.R",
+  "group_prefix": "Digit / ",
+  "max_angle_deg": 0.5,
+  "max_lateral_mm": 0.1,
+  "max_matrix_error": 0.00025
+}
