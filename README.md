@@ -58,3 +58,7 @@ blender -b --factory-startup --python-exit-code 1 ./character.blend -P ./skills/
 ## 使用范围
 
 仓库只包含流程、通用提示片段、示例配置和场景检查脚本。没有绑定在线模型、API、特定角色、训练数据或商业使用授权。生成新角色需要准备参考素材和相应建模工具。原工程保留在本地。
+
+## 许可 / License
+
+本仓库中由 phhde2006 持有版权的原创内容采用 [MITNC-1.0](LICENSE)（MIT + NO CLAUDE）。第三方代码、依赖、数据和素材仍按原许可使用，原有署名与声明保留。
